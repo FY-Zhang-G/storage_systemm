@@ -1,0 +1,61 @@
+# Storage System Configuration
+
+# MinIO Object Storage Configuration
+minio:
+  endpoint: "localhost:9000"
+  access_key: "minioadmin"
+  secret_key: "minioadmin123"
+  secure: false  # Set to true for HTTPS
+  default_bucket: "audio-files"
+  
+# MongoDB Metadata Storage Configuration (Optional)
+mongodb:
+  uri: "mongodb://localhost:27017"
+  database: "audio_storage"
+  collection: "audio_metadata"
+  
+# General Storage Configuration
+storage:
+  temp_dir: "./temp"
+  max_file_size: 104857600  # 100MB in bytes
+  supported_formats:
+    - ".wav"
+    - ".mp3"
+    - ".flac"
+    - ".m4a"
+    - ".ogg"
+    - ".aac"
+  
+# Audio Processing Configuration
+audio:
+  default_sample_rate: 44100
+  default_channels: 2
+  quality_levels:
+    low: 128  # kbps
+    medium: 256
+    high: 320
+    lossless: 0  # Use original
+    
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {name}:{function}:{line} | {message}"
+  file: "storage_system.log"
+  rotation: "10 MB"
+  retention: "30 days"
+  
+# Migration Configuration
+migration:
+  source_directory: "../storage/data"
+  batch_size: 10
+  preserve_structure: true
+  create_backup: true
+  backup_directory: "./backup"
+  
+# Performance Configuration
+performance:
+  max_concurrent_uploads: 5
+  max_concurrent_downloads: 10
+  chunk_size: 8192  # bytes
+  connection_timeout: 30  # seconds
+  read_timeout: 60  # seconds
